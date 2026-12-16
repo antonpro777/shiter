@@ -4316,7 +4316,7 @@ async function connectMultiplayer(){
   })().catch(async e=>{console.error('BLACKSITE online connection:',e);mpStatus('Не удалось подключиться: '+(e.message||e),true);if(mpLobby&&mpClient)await mpClient.removeChannel(mpLobby).catch(()=>{});mpLobby=null;mpUser=null;throw e;}).finally(()=>{mpConnectPromise=null;});
   return mpConnectPromise;
 }
-async function saveMpProfile(nick){async function saveMpProfile(nick){
+async function saveMpProfile(nick){
   nick=String(nick||'').trim().replace(/[^a-zA-Z0-9_]/g,'').slice(0,20);
   if(nick.length<3)throw new Error('Ник должен содержать минимум 3 латинских символа/цифры.');
   const {error}=await mpClient.from('blacksite_profiles').upsert({id:mpUser.id,nickname:nick,nickname_lc:nick.toLowerCase(),updated_at:new Date().toISOString()});
