@@ -3483,7 +3483,7 @@ function initTouchControls(){
   const hold=(id,down,up)=>{const b=$('#'+id);if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId);b.classList.add('active');down(e);});const stop=e=>{b.classList.remove('active');up?.(e);};b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);b.addEventListener('lostpointercapture',stop);};
   hold('touchFire',()=>{if(GAME.active&&!GAME.paused&&PLAYER.alive){GAME.firing=true;fireShot();}},()=>{GAME.firing=false;});
   $('#touchAim')?.addEventListener('click',()=>{GAME.aiming=!GAME.aiming;GAME.scope=GAME.aiming&&currentWeapon().id==='sniper';$('#touchAim').classList.toggle('active',GAME.aiming);});
-  $('#touchReload')?.addEventListener('click',()=>startReload());$('#touchJump')?.addEventListener('click',()=>{KEYS.Space=true;});
+  $('#touchReload')?.addEventListener('click',()=>startReload());$('#touchJump')?.addEventListener('click',()=>{KEYS.Space=true;setTimeout(()=>KEYS.Space=false,120);});
   $('#touchCrouch')?.addEventListener('click',()=>{touchCrouch=!touchCrouch;KEYS.ControlLeft=touchCrouch;$('#touchCrouch').classList.toggle('active',touchCrouch);});
   $('#touchSprint')?.addEventListener('click',()=>{touchSprint=!touchSprint;KEYS.ShiftLeft=touchSprint;$('#touchSprint').classList.toggle('active',touchSprint);});
   window.addEventListener('blur',()=>{clearMove();GAME.firing=false;});
@@ -4190,6 +4190,7 @@ function updateTeamDotsThrottled(ts) { if (ts - lastDotsUpdate > 400) { lastDots
 function endMatch() {
   if (!GAME.ended) {
     GAME.ended = true; GAME.firing = false; GAME.aiming = false; GAME.paused = false;
+    if(mpMode==='teams'&&mpTeamRoomId&&mpClient)mpClient.rpc('finish_blacksite_team_room',{p_room_id:mpTeamRoomId}).catch(e=>console.warn('Finish team room:',e));
     document.exitPointerLock?.();
     $('#deathOverlay').classList.remove('show'); $('#scopeOverlay').classList.remove('show');
     $('#pauseMenu').classList.remove('open');
@@ -4261,6 +4262,7 @@ function animateCoinTicker(target) {
 /* ══════════════ GAME UI WIRING / BOOT ══════════════ */
 function initGameUI() {
   $('#againBtn')?.addEventListener('click', () => {
+    if(mpMode==='teams'){quitToMenu();joinTeamMatchmaking();return;}
     $('#results').classList.remove('show');
     document.body.classList.add('in-game'); document.body.classList.remove('menu-open');
     $('#game').classList.add('active');
