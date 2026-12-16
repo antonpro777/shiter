@@ -710,7 +710,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 .touch-settings{position:absolute;right:15px;top:70px;width:210px;padding:12px;background:#0c1016ed;border:1px solid #ffffff35;border-radius:8px;pointer-events:auto;display:none;font:10px 'JetBrains Mono',monospace}
 .touch-settings.open{display:block}.touch-setting{display:grid;gap:5px;margin:8px 0;color:#d9dde3}.touch-setting input{width:100%;accent-color:#ff6a1a}
 body.touch-device #touchControls{display:block}body.touch-device #game{touch-action:none}body.touch-device #game .hud{pointer-events:none}
-@media(max-width:600px){#mpToastStack{top:8px;right:8px}.mp-card{padding:18px}.mp-field{flex-wrap:wrap}.mp-field input{width:100%;flex-basis:100%}.touch-joystick{width:116px;height:116px;left:13px;bottom:16px}.touch-joystick:before{inset:27px}#touchStick{left:32px;top:32px;width:48px;height:48px}.touch-actions{right:10px;bottom:12px;grid-template-columns:repeat(2,56px);gap:7px}.touch-btn{width:56px;height:56px}.touch-btn.fire{width:66px;height:66px}}
+#teamRoomModal{position:fixed;inset:0;z-index:9200;display:none;place-items:center;padding:18px;background:rgba(3,5,8,.88);backdrop-filter:blur(12px)}#teamRoomModal.open{display:grid}.team-room-card{width:min(720px,100%);background:linear-gradient(145deg,#171c24,#090c11);border:1px solid #ffffff25;box-shadow:0 28px 90px #000b;padding:24px;color:#f1f2f4;font-family:'JetBrains Mono',monospace}.team-room-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.team-room-kicker{font-size:9px;letter-spacing:.2em;color:#ff8a43}.team-room-title{font:700 30px Oswald,sans-serif;letter-spacing:.06em;margin-top:5px}.team-room-count{font-size:17px;color:#fff;border:1px solid #ffffff2b;padding:9px 13px}.team-room-status{margin:18px 0;padding:12px;background:#ffffff08;border:1px solid #ffffff14;color:#c7cbd2;font-size:11px;line-height:1.6}.team-room-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-pick{padding:14px;border:1px solid #ffffff22;background:#0a0d12}.team-pick.red{border-top:3px solid #f04e59}.team-pick.blue{border-top:3px solid #438de8}.team-pick-head{font:700 15px Oswald,sans-serif;letter-spacing:.08em}.team-pick.red .team-pick-head{color:#ff737b}.team-pick.blue .team-pick-head{color:#75adff}.team-pick-list{min-height:120px;padding:12px 0;display:grid;align-content:start;gap:8px;font-size:11px;color:#e3e5e9}.team-player{padding:8px;background:#ffffff09;border:1px solid #ffffff12}.team-player.me{border-color:#ff9a52;color:#fff}.team-choice{width:100%;margin-top:8px}.team-choice:disabled{opacity:.35;cursor:not-allowed}.team-room-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;color:#727984;font-size:9px}@media(max-width:600px){#mpToastStack{top:8px;right:8px}.mp-card{padding:18px}.mp-field{flex-wrap:wrap}.mp-field input{width:100%;flex-basis:100%}.touch-joystick{width:116px;height:116px;left:13px;bottom:16px}.touch-joystick:before{inset:27px}#touchStick{left:32px;top:32px;width:48px;height:48px}.touch-actions{right:10px;bottom:12px;grid-template-columns:repeat(2,56px);gap:7px}.touch-btn{width:56px;height:56px}.touch-btn.fire{width:66px;height:66px}.team-room-card{padding:15px}.team-room-title{font-size:23px}.team-room-columns{gap:7px}.team-pick{padding:9px}.team-pick-head{font-size:12px}.team-pick-list{min-height:105px;font-size:9px}.team-room-foot{font-size:8px}}
 
 </style>
 </head>
@@ -761,7 +761,7 @@ body.touch-device #touchControls{display:block}body.touch-device #game{touch-act
             <button class="btn btn-primary btn-lg" id="playBtn">НАЧАТЬ МАТЧ
               <svg width="17" height="15" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 1l4 4-4 4M17 5H1"/></svg>
             </button>
-            <button class="btn btn-ghost btn-lg" id="multiplayerBtn">MULTIPLAYER</button>
+            <button class="btn btn-ghost btn-lg" id="multiplayerBtn">ДУЭЛЬ 1 НА 1</button><button class="btn btn-primary btn-lg" id="teamMatchBtn">КОМАНДНЫЙ БОЙ</button>
             <button class="btn btn-ghost btn-lg" id="controlsBtn">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
               УПРАВЛЕНИЕ
@@ -1250,7 +1250,7 @@ body.touch-device #touchControls{display:block}body.touch-device #game{touch-act
 </div>
 
 <div id="toast"></div>
-<div id="mpModal" aria-hidden="true"><section class="mp-card"><button class="mp-close" id="mpClose" aria-label="Закрыть">×</button><div class="mp-title">BLACKSITE // ONLINE</div><div class="mp-sub">ДУЭЛЬ 1 НА 1 · ПРИГЛАШЕНИЕ ПО НИКНЕЙМУ</div><div class="mp-field"><input id="mpNick" maxlength="20" placeholder="ТВОЙ НИКНЕЙМ"><button class="mp-btn" id="mpSaveNick">СОХРАНИТЬ</button></div><div class="mp-field"><input id="mpSearchNick" maxlength="20" placeholder="НИК СОПЕРНИКА"><button class="mp-btn" id="mpSearch">НАЙТИ</button></div><div class="mp-status" id="mpStatus">Подключение не настроено.</div><div class="mp-list" id="mpPlayers"></div></section></div><div id="mpToastStack" aria-live="polite"></div>
+<div id="mpModal" aria-hidden="true"><section class="mp-card"><button class="mp-close" id="mpClose" aria-label="Закрыть">×</button><div class="mp-title">BLACKSITE // ONLINE</div><div class="mp-sub">ДУЭЛЬ 1 НА 1 · ПРИГЛАШЕНИЕ ПО НИКНЕЙМУ</div><div class="mp-field"><input id="mpNick" maxlength="20" placeholder="ТВОЙ НИКНЕЙМ"><button class="mp-btn" id="mpSaveNick">СОХРАНИТЬ</button></div><div class="mp-field"><input id="mpSearchNick" maxlength="20" placeholder="НИК СОПЕРНИКА"><button class="mp-btn" id="mpSearch">НАЙТИ</button></div><div class="mp-status" id="mpStatus">Подключение не настроено.</div><div class="mp-list" id="mpPlayers"></div></section></div><div id="mpToastStack" aria-live="polite"></div><div id="teamRoomModal" aria-hidden="true"><section class="team-room-card"><div class="team-room-head"><div><div class="team-room-kicker">BLACKSITE // MATCHMAKING</div><div class="team-room-title" id="teamRoomTitle">ПОИСК ИГРОКОВ</div></div><div class="team-room-count" id="teamRoomCount">1 / 5</div></div><div class="team-room-status" id="teamRoomStatus">Подключаемся к серверу…</div><div class="team-room-columns"><div class="team-pick red"><div class="team-pick-head">КРАСНАЯ КОМАНДА</div><div class="team-pick-list" id="teamRedPlayers">—</div><button class="mp-btn team-choice" id="chooseRed">ВЫБРАТЬ КРАСНУЮ</button></div><div class="team-pick blue"><div class="team-pick-head">СИНЯЯ КОМАНДА</div><div class="team-pick-list" id="teamBluePlayers">—</div><button class="mp-btn team-choice" id="chooseBlue">ВЫБРАТЬ СИНЮЮ</button></div></div><div class="team-room-foot"><span>МАКСИМУМ 5 ИГРОКОВ · 3 МИНУТЫ</span><button class="mp-btn secondary" id="leaveTeamQueue">ОТМЕНА</button></div></section></div>
 <div id="unsupported"><div><div style="font-family:var(--disp);font-size:40px;color:#ff6a1a;text-transform:uppercase">WebGL не поддерживается</div><p style="color:#8b9098;font-size:13px">Для запуска BLACKSITE нужен браузер с WebGL2. Попробуйте Chrome, Edge или Firefox последних версий.</p></div></div>
 
 <script type="module">
@@ -1860,7 +1860,7 @@ function initMenu() {
   setTimeout(drawMenuMap, 80);
   window.addEventListener('resize', () => { drawMenuMap(); });
   $('#playBtn').addEventListener('click', openLoadoutModal);
-  $('#multiplayerBtn')?.addEventListener('click', openMultiplayer);
+  $('#multiplayerBtn')?.addEventListener('click', openMultiplayer);$('#teamMatchBtn')?.addEventListener('click',joinTeamMatchmaking);
   $('#profileChipBtn').addEventListener('click', () => openModal('settingsModal'));
   $('#editNickBtn').addEventListener('click', () => { openModal('settingsModal'); setTimeout(() => $('#nickInput')?.focus(), 150); });
   $('#settingsBtn').addEventListener('click', () => openModal('settingsModal'));
@@ -3083,7 +3083,7 @@ function fireShot() {
     if (p === 0 && pellets === 1) { dir.x += Math.cos(ang) * rad * .2; dir.y += Math.sin(ang) * rad * .2; }
     dir.normalize();
     const res = traceShot(origin, dir, w, muzzle);
-    if (mpMatch) mpMatch.send({type:'broadcast',event:'shot',payload:{id:mpUser.id,origin:origin.toArray(),dir:dir.toArray(),damage:w.dmg,headDamage:w.head,range:150}});
+    if (mpMatch) mpMatch.send({type:'broadcast',event:'shot',payload:{id:mpUser.id,team:mpTeam,origin:origin.toArray(),dir:dir.toArray(),damage:w.dmg,headDamage:w.head,range:150}});
     if (res && res.botHit) { anyHit = true; if (res.zone === 'head') anyHead = true; }
   }
   if (anyHit) { GAME.hits++; showHitmarker(anyHead); if (anyHead) SFX.headshot(); else SFX.hitmark(); }
@@ -3502,7 +3502,7 @@ function resumeGame() {
   try { if (!IS_TOUCH_DEVICE) { const p = renderer?.domElement?.requestPointerLock?.(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 }
 function quitToMenu() {
-  if(mpRemote&&scene){scene.remove(mpRemote);mpRemote=null;} if(mpMatch&&mpClient){mpClient.removeChannel(mpMatch);mpMatch=null;} mpMatchId=null;
+  if(mpRemote&&scene){scene.remove(mpRemote);mpRemote=null;}clearTeamRemotes();if(mpMatch&&mpClient){mpClient.removeChannel(mpMatch);mpMatch=null;}mpMatchId=null;mpMode='duel';mpTeam=null;
   GAME.active = false; GAME.paused = false; GAME.ended = true;
   document.exitPointerLock?.();
   $('#game').classList.remove('active'); $('#menu').style.display = ''; document.body.classList.add('menu-open'); document.body.classList.remove('in-game');
@@ -4116,8 +4116,8 @@ function startMatch() {
   GAME.ammo = [{ in: WMAP[GAME.slots[0]].mag, reserve: WMAP[GAME.slots[0]].reserve }, { in: WMAP[GAME.slots[1]].mag, reserve: WMAP[GAME.slots[1]].reserve }];
   GAME.reloading = false; GAME.firing = false; GAME.aiming = false; GAME.scope = false; GAME.nextShot = 0; GAME.chain = 0; GAME.switchAnim = 0; GAME.recoil = 0;
   GAME.deathShown = false; GAME.deathFollowUntil = 0; GAME.killerBot = null;
-  PLAYER.alive = true; PLAYER.health = 100; PLAYER.armor = 100; PLAYER.pos.set(rand(-3, 3), 0, -82); PLAYER.vel.set(0, 0, 0);
-  PLAYER.yaw = Math.PI; PLAYER.pitch = 0; PLAYER.crouch = 0; PLAYER.eye = 1.7; PLAYER.aimAmt = 0; PLAYER.onGround = true;
+  PLAYER.alive = true; PLAYER.health = 100; PLAYER.armor = 100;const spawnZ=(mpMatch&&mpTeam==='red')?82:-82;PLAYER.pos.set(rand(-3,3),0,spawnZ);PLAYER.vel.set(0,0,0);
+  PLAYER.yaw=spawnZ>0?0:Math.PI; PLAYER.pitch = 0; PLAYER.crouch = 0; PLAYER.eye = 1.7; PLAYER.aimAmt = 0; PLAYER.onGround = true;
   PLAYER.speed = 0; PLAYER.bobTime = 0; PLAYER.roll = 0;
   PLAYER.cameraShake = 0;
   camera.fov = 75; camera.updateProjectionMatrix();
@@ -4127,7 +4127,7 @@ function startMatch() {
   $('#damageVignette').classList.remove('on'); $('#reloadHint').classList.remove('show'); $('#killfeed').innerHTML = '';
   $('#scopeOverlay').classList.remove('show'); $('#crosshair').classList.remove('scoped');
   updateScoreUI(); updateHealthHud(); updateWeaponHud(); updateScoreUI(); updateTeamDots();
-  if (mpMatch) { bots = []; } else { spawnBots(); }
+  if (mpMatch || mpMode==='teams') { bots = []; } else { spawnBots(); }
   drawRadar();
   initEffects();
   buildViewModel();
@@ -4284,36 +4284,43 @@ function initGameUI() {
 /* ══════════════ ONLINE 1v1 ══════════════ */
 const MP_CONFIG = window.BLACKSITE_SUPABASE || { url: 'https://jnynusiyvpsfhaaqzurc.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpueW51c2l5dnBzZmhhYXF6dXJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjQwNTUsImV4cCI6MjExMzAwMDA1NX0.dU_MAZZvNvsvUCMh3OCJd8vNDdnF480B3JQ5TeBTDyc' };
 let mpClient = null, mpUser = null, mpLobby = null, mpMatch = null, mpOpponent = null;
-let mpTeam = null, mpLastSend = 0, mpRemote = null, mpLastPacket = 0, mpPingAt = 0, mpPing = 0;
+let mpTeam = null, mpLastSend = 0, mpRemote = null, mpLastPacket = 0, mpPingAt = 0, mpPing = 0;let mpMode='duel',mpConnectPromise=null,mpTeamRoomId=null,mpTeamRoomTimer=null,mpTeamRoomData=null;const mpTeamRemotes=new Map();
 function mpStatus(message, bad=false){ const el=$('#mpStatus'); if(el){el.textContent=message;el.style.color=bad?'#ff7777':'#9da5af';} }
 function openMultiplayer(){ $('#mpModal').classList.add('open'); $('#mpModal').setAttribute('aria-hidden','false'); $('#mpNick').value=STATE.nick||''; connectMultiplayer(); }
 function closeMultiplayer(){ $('#mpModal').classList.remove('open'); $('#mpModal').setAttribute('aria-hidden','true'); }
 async function connectMultiplayer(){
-  if(mpClient && mpLobby) return;
-  if(!MP_CONFIG.url || !MP_CONFIG.anonKey){mpStatus('Supabase не настроен: отсутствует URL или publishable key.',true);return;}
-  try{
-    if(!mpClient)mpClient=createClient(MP_CONFIG.url,MP_CONFIG.anonKey,{realtime:{params:{eventsPerSecond:30}}});
-    const {data,error}=await mpClient.auth.signInAnonymously();if(error)throw error;mpUser=data.user;
-    await saveMpProfile(STATE.nick||'OPERATOR');
+  if(mpClient&&mpLobby)return mpConnectPromise||Promise.resolve();
+  if(mpConnectPromise)return mpConnectPromise;
+  mpConnectPromise=(async()=>{
+    if(!MP_CONFIG.url||!MP_CONFIG.anonKey)throw new Error('Supabase не настроен.');
+    if(!mpClient)mpClient=createClient(MP_CONFIG.url,MP_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},realtime:{params:{eventsPerSecond:40}}});
+    let {data:{session}}=await mpClient.auth.getSession();
+    if(!session){const {data,error}=await mpClient.auth.signInAnonymously();if(error)throw error;session=data.session;}
+    mpUser=session.user;
+    const {data:existing,error:profileError}=await mpClient.from('blacksite_profiles').select('nickname').eq('id',mpUser.id).maybeSingle();if(profileError)throw profileError;
+    if(existing?.nickname){STATE.nick=existing.nickname;saveState();refreshProgressUI();}
+    else{
+      let candidate=String(STATE.nick||'OPERATOR').trim().replace(/[^a-zA-Z0-9_]/g,'').slice(0,20)||'OPERATOR';
+      const {data:collision,error:collisionError}=await mpClient.from('blacksite_profiles').select('id').eq('nickname_lc',candidate.toLowerCase()).maybeSingle();if(collisionError)throw collisionError;
+      if(collision&&collision.id!==mpUser.id)candidate='OP_'+Math.random().toString(36).slice(2,7).toUpperCase();
+      await saveMpProfile(candidate);
+    }
     mpLobby=mpClient.channel('blacksite:lobby',{config:{broadcast:{self:false},presence:{key:mpUser.id}}});
     mpLobby.on('broadcast',{event:'invite'},({payload})=>{if(payload?.to===String(STATE.nick||'').toLowerCase())receiveMpInvite(payload);});
     mpLobby.on('broadcast',{event:'invite_reply'},({payload})=>{if(payload?.fromId===mpUser.id)handleMpReply(payload);});
     mpLobby.on('presence',{event:'sync'},renderMpPresence);
     mpLobby.subscribe(async status=>{
-      if(status==='SUBSCRIBED'){
-        await mpLobby.track({id:mpUser.id,nick:STATE.nick||'OPERATOR',online_at:new Date().toISOString()});
-        mpStatus('Сеть подключена. Онлайн обновляется автоматически.');renderMpPresence();await pollMpInvites();
-        if(mpInvitePollTimer)clearInterval(mpInvitePollTimer);
-        mpInvitePollTimer=setInterval(()=>{pollMpInvites();pollMpOutgoing();},2500);
-      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')mpStatus('Потеряно соединение с онлайн-сервером. Открой онлайн ещё раз.',true);
+      if(status==='SUBSCRIBED'){await mpLobby.track({id:mpUser.id,nick:STATE.nick||'OPERATOR',online_at:new Date().toISOString()});mpStatus('Онлайн подключён автоматически.');renderMpPresence();await pollMpInvites();if(mpInvitePollTimer)clearInterval(mpInvitePollTimer);mpInvitePollTimer=setInterval(()=>{pollMpInvites();pollMpOutgoing();},2500);}
+      else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){mpStatus('Соединение прервано. Переподключаемся…',true);if(mpInvitePollTimer)clearInterval(mpInvitePollTimer);setTimeout(()=>{if(navigator.onLine){mpLobby=null;connectMultiplayer().catch(()=>{});}},3500);}
     });
-  }catch(e){console.error(e);mpStatus('Ошибка подключения: '+(e.message||e),true);if(mpLobby&&mpClient)await mpClient.removeChannel(mpLobby).catch(()=>{});mpLobby=null;mpClient=null;mpUser=null;}
+  })().catch(async e=>{console.error('BLACKSITE online connection:',e);mpStatus('Не удалось подключиться: '+(e.message||e),true);if(mpLobby&&mpClient)await mpClient.removeChannel(mpLobby).catch(()=>{});mpLobby=null;mpUser=null;throw e;}).finally(()=>{mpConnectPromise=null;});
+  return mpConnectPromise;
 }
-async function saveMpProfile(nick){
+async function saveMpProfile(nick){async function saveMpProfile(nick){
   nick=String(nick||'').trim().replace(/[^a-zA-Z0-9_]/g,'').slice(0,20);
   if(nick.length<3)throw new Error('Ник должен содержать минимум 3 латинских символа/цифры.');
   const {error}=await mpClient.from('blacksite_profiles').upsert({id:mpUser.id,nickname:nick,nickname_lc:nick.toLowerCase(),updated_at:new Date().toISOString()});
-  if(error)throw error;STATE.nick=nick;saveState();refreshProgressUI();$('#mpNick').value=nick;return nick;
+  if(error)throw error;STATE.nick=nick;saveState();refreshProgressUI();$('#mpNick').value=nick;if(mpLobby)await mpLobby.track({id:mpUser.id,nick,online_at:new Date().toISOString()});return nick;
 }
 let mpInvitePollTimer=null,mpInvitePollBusy=false,mpOutgoingHandled=new Set(),mpIncomingShown=new Set();
 const mpSentInvites=new Map();
@@ -4398,11 +4405,64 @@ let mpMatchId=null;
 function ensureMpRemote(){
   if(!scene||mpRemote)return;const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.85,4,8),new THREE.MeshStandardMaterial({color:mpTeam==='red'?0xd94a50:0x438de8,roughness:.8}));body.position.y=.9;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshStandardMaterial({color:0xb8a38b}));head.position.y=1.65;g.add(head);g.userData.target=new THREE.Vector3(0,0,-10);scene.add(g);mpRemote=g;
 }
-function mpGameTick(ts){
-  if(!mpMatch||!GAME.active||GAME.ended)return;ensureMpRemote();
-  if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(mpMatch&&ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});} }
-  if(mpRemote){mpRemote.position.lerp(mpRemote.userData.target,.38);const p=$('#pingNum');if(p)p.textContent=mpPing+'ms';}
+function ensureTeamRemote(payload){
+  if(payload.id===mpUser?.id)return;let g=mpTeamRemotes.get(payload.id);
+  if(!g){g=new THREE.Group();const color=payload.team==='red'?0xd94a50:0x438de8;const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.85,4,8),new THREE.MeshStandardMaterial({color,roughness:.82}));body.position.y=.9;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshStandardMaterial({color:0xb8a38b}));head.position.y=1.65;g.add(head);g.userData.target=new THREE.Vector3();g.userData.team=payload.team;g.userData.nick=payload.nick||'PLAYER';scene.add(g);mpTeamRemotes.set(payload.id,g);}
+  g.userData.target.set(payload.x,payload.y,payload.z);g.rotation.y=payload.yaw||0;g.visible=payload.alive!==false;
 }
+function clearTeamRemotes(){for(const g of mpTeamRemotes.values()){scene?.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}mpTeamRemotes.clear();}
+function mpGameTick(ts){
+  if(!mpMatch||!GAME.active||GAME.ended)return;
+  if(mpMode==='teams'){
+    if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,nick:STATE.nick,team:mpTeam,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});}}
+    for(const g of mpTeamRemotes.values())g.position.lerp(g.userData.target,.38);
+  }else{
+    ensureMpRemote();if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});}}if(mpRemote)mpRemote.position.lerp(mpRemote.userData.target,.38);
+  }
+  const p=$('#pingNum');if(p)p.textContent=mpPing+'ms';
+}
+async function joinTeamMatchmaking(){
+  try{if(!mpUser||!mpLobby)await connectMultiplayer();if(!mpUser||!mpLobby)throw new Error('Подключение к серверу ещё не установлено.');if(GAME.active&&!GAME.ended)throw new Error('Сначала заверши текущий матч.');
+    const {data,error}=await mpClient.rpc('join_blacksite_team_queue');if(error)throw error;mpTeamRoomId=data;mpMode='teams';mpTeam=null;
+    $('#teamRoomModal').classList.add('open');$('#teamRoomModal').setAttribute('aria-hidden','false');$('#teamRoomTitle').textContent='ПОИСК ИГРОКОВ';$('#teamRoomStatus').textContent='Ищем игроков. Подбор до 8 секунд, максимум 5 участников.';
+    if(mpTeamRoomTimer)clearInterval(mpTeamRoomTimer);await pollTeamRoom();mpTeamRoomTimer=setInterval(pollTeamRoom,1100);
+  }catch(e){toast(e.message||'Не удалось начать подбор игроков.');console.error(e);}
+}
+async function pollTeamRoom(){
+  if(!mpTeamRoomId||!mpClient)return;
+  try{const {data,error}=await mpClient.rpc('get_blacksite_team_room',{p_room_id:mpTeamRoomId});if(error)throw error;mpTeamRoomData=data;renderTeamRoom(data);
+    if(data.status==='playing'){clearInterval(mpTeamRoomTimer);mpTeamRoomTimer=null;$('#teamRoomModal').classList.remove('open');$('#teamRoomModal').setAttribute('aria-hidden','true');mpTeam=data.players.find(p=>p.id===mpUser.id)?.team;await joinMpTeamRoom(mpTeamRoomId);}
+    else if(data.status==='completed')throw new Error('Подбор завершён. Начни поиск заново.');
+  }catch(e){console.error('Team room poll:',e);$('#teamRoomStatus').textContent=e.message||'Потеряно соединение с комнатой.';}
+}
+function renderTeamRoom(data){
+  const players=data.players||[],red=players.filter(p=>p.team==='red'),blue=players.filter(p=>p.team==='blue');
+  $('#teamRoomCount').textContent=(data.count||players.length)+' / 5';$('#teamRoomTitle').textContent=data.status==='queue'?'ПОИСК ИГРОКОВ':data.status==='selecting'?'ВЫБОР КОМАНД':'ЗАПУСК МАТЧА';
+  const elapsed=(Date.now()-new Date(data.created_at).getTime())/1000;$('#teamRoomStatus').textContent=data.status==='queue'?'Подбор игроков… '+Math.max(0,Math.ceil(8-elapsed))+' сек.':data.status==='selecting'?'Выбери команду. Все игроки видят выбор остальных.':'Все готовы. Запускаем матч…';
+  const render=arr=>arr.length?arr.map(p=>'<div class="team-player '+(p.id===mpUser.id?'me':'')+'">'+esc(p.nick)+(p.id===mpUser.id?' · ЭТО ТЫ':'')+'</div>').join(''):'<span style="color:#646b75">Пока никого</span>';
+  $('#teamRedPlayers').innerHTML=render(red);$('#teamBluePlayers').innerHTML=render(blue);
+  const own=players.find(p=>p.id===mpUser.id),redN=red.length-(own?.team==='red'?1:0),blueN=blue.length-(own?.team==='blue'?1:0),canChoose=data.status==='selecting';
+  $('#chooseRed').disabled=!canChoose||redN>blueN||own?.team==='red';$('#chooseBlue').disabled=!canChoose||blueN>redN||own?.team==='blue';
+  $('#chooseRed').textContent=own?.team==='red'?'ВЫБРАНА КРАСНАЯ':'ВЫБРАТЬ КРАСНУЮ';$('#chooseBlue').textContent=own?.team==='blue'?'ВЫБРАНА СИНЯЯ':'ВЫБРАТЬ СИНЮЮ';
+}
+async function chooseTeam(team){try{const {data,error}=await mpClient.rpc('choose_blacksite_team',{p_room_id:mpTeamRoomId,p_team:team});if(error)throw error;mpTeamRoomData=data;renderTeamRoom(data);}catch(e){toast(e.message||'Не удалось выбрать команду.');}}
+async function leaveTeamQueue(){if(mpTeamRoomTimer)clearInterval(mpTeamRoomTimer);mpTeamRoomTimer=null;if(mpTeamRoomId&&mpClient)await mpClient.rpc('leave_blacksite_team_queue',{p_room_id:mpTeamRoomId}).catch(()=>{});mpTeamRoomId=null;mpTeamRoomData=null;$('#teamRoomModal').classList.remove('open');$('#teamRoomModal').setAttribute('aria-hidden','true');}
+$('#chooseRed')?.addEventListener('click',()=>chooseTeam('red'));$('#chooseBlue')?.addEventListener('click',()=>chooseTeam('blue'));$('#leaveTeamQueue')?.addEventListener('click',leaveTeamQueue);
+async function joinMpTeamRoom(roomId){
+  mpMode='teams';mpMatchId=roomId;mpOpponent=null;if(mpMatch)await mpClient.removeChannel(mpMatch);clearTeamRemotes();
+  mpMatch=mpClient.channel('blacksite:team:'+roomId,{config:{broadcast:{self:false}}});
+  mpMatch.on('broadcast',{event:'state'},({payload})=>{if(payload?.id!==mpUser.id)ensureTeamRemote(payload);});
+  mpMatch.on('broadcast',{event:'shot'},({payload})=>{
+    if(!payload||payload.id===mpUser.id||payload.team===mpTeam||!PLAYER.alive||!GAME.active)return;
+    const origin=new THREE.Vector3(...payload.origin),dir=new THREE.Vector3(...payload.dir).normalize(),center=PLAYER.pos.clone().add(new THREE.Vector3(0,1,0)),hit=raySphere(origin,dir,center,.58,payload.range||150);
+    if(hit){PLAYER.health=Math.max(0,PLAYER.health-Math.max(1,Math.round(payload.damage||20)));updateHealthHud();if(PLAYER.health<=0&&PLAYER.alive){PLAYER.alive=false;GAME.deaths++;mpMatch.send({type:'broadcast',event:'death',payload:{killerId:payload.id,killerTeam:payload.team,victimId:mpUser.id,victimTeam:mpTeam}});showNotice('УСТРАНЁН','ВОЗРОЖДЕНИЕ ЧЕРЕЗ 3 СЕКУНДЫ','#ff7777');setTimeout(()=>{if(mpMode==='teams'&&mpMatch&&GAME.active&&!GAME.ended){PLAYER.alive=true;PLAYER.health=100;PLAYER.armor=100;PLAYER.pos.set(rand(-5,5),0,mpTeam==='red'?82:-82);PLAYER.vel.set(0,0,0);updateHealthHud();}},3000);}}
+  });
+  mpMatch.on('broadcast',{event:'death'},({payload})=>{if(!payload||payload.victimTeam===payload.killerTeam)return;if(payload.killerTeam==='blue')GAME.scoreBlue++;else GAME.scoreRed++;if(payload.killerId===mpUser.id)GAME.kills++;updateScoreUI();const killer=mpTeamRoomData?.players?.find(p=>p.id===payload.killerId)?.nick||'ОПЕРАТИВНИК',victim=mpTeamRoomData?.players?.find(p=>p.id===payload.victimId)?.nick||'СОПЕРНИК';addKillfeed(killer,payload.killerTeam,victim,payload.victimTeam,'ELIMINATION',false);});
+  mpMatch.on('broadcast',{event:'ping'},({payload})=>{if(payload.id!==mpUser.id)mpMatch.send({type:'broadcast',event:'pong',payload:{id:mpUser.id,at:payload.at}});});
+  mpMatch.on('broadcast',{event:'pong'},({payload})=>{if(payload.id!==mpUser.id)mpPing=Math.max(0,Math.round(performance.now()-payload.at));});
+  mpMatch.subscribe(status=>{if(status==='SUBSCRIBED'){startMatch();showNotice('КОМАНДНЫЙ БОЙ','КРАСНЫЕ ПРОТИВ СИНИХ · 3:00','#ffb06a');}});
+}
+window.addEventListener('online',()=>{if(!mpLobby)connectMultiplayer().catch(()=>{});});
 $('#mpClose')?.addEventListener('click',closeMultiplayer);
 $('#mpSaveNick')?.addEventListener('click',async()=>{try{if(!mpClient)await connectMultiplayer();if(!mpClient)throw new Error('База пока не подключена.');await saveMpProfile($('#mpNick').value);mpStatus('Ник сохранён.');}catch(e){mpStatus(e.message,true);}});
 $('#mpSearch')?.addEventListener('click',searchMpPlayer);
@@ -4412,7 +4472,7 @@ $('#mpModal')?.addEventListener('click',e=>{if(e.target.id==='mpModal')closeMult
 try {
   initMenu();
   initGameUI();
-  setTimeout(() => { drawMenuMap(); refreshProgressUI(); }, 120);
+  setTimeout(() => { drawMenuMap(); refreshProgressUI(); }, 120);connectMultiplayer().catch(()=>{});
   window.addEventListener('load', () => { drawMenuMap(); });
 } catch (err) {
   console.error('BOOT ERROR', err);
