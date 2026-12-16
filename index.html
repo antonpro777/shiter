@@ -4234,7 +4234,7 @@ function initGameUI() {
 
 
 /* ══════════════ ONLINE 1v1 ══════════════ */
-const MP_CONFIG = window.BLACKSITE_SUPABASE || { url: '', anonKey: '' };
+const MP_CONFIG = window.BLACKSITE_SUPABASE || { url: 'https://jnynusiyvpsfhaaqzurc.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpueW51c2l5dnBzZmhhYXF6dXJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjQwNTUsImV4cCI6MjExMzAwMDA1NX0.dU_MAZZvNvsvUCMh3OCJd8vNDdnF480B3JQ5TeBTDyc' };
 let mpClient = null, mpUser = null, mpLobby = null, mpMatch = null, mpOpponent = null;
 let mpTeam = null, mpLastSend = 0, mpRemote = null, mpLastPacket = 0, mpPingAt = 0, mpPing = 0;
 function mpStatus(message, bad=false){ const el=$('#mpStatus'); if(el){el.textContent=message;el.style.color=bad?'#ff7777':'#9da5af';} }
