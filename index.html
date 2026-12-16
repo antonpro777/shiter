@@ -4450,7 +4450,7 @@ async function leaveTeamQueue(){if(mpTeamRoomTimer)clearInterval(mpTeamRoomTimer
 $('#chooseRed')?.addEventListener('click',()=>chooseTeam('red'));$('#chooseBlue')?.addEventListener('click',()=>chooseTeam('blue'));$('#leaveTeamQueue')?.addEventListener('click',leaveTeamQueue);
 async function joinMpTeamRoom(roomId){
   mpMode='teams';mpMatchId=roomId;mpOpponent=null;if(mpMatch)await mpClient.removeChannel(mpMatch);clearTeamRemotes();
-  mpMatch=mpClient.channel('blacksite:team:'+roomId,{config:{broadcast:{self:false}}});
+  mpMatch=mpClient.channel('blacksite:team:'+roomId,{config:{broadcast:{self:true}}});
   mpMatch.on('broadcast',{event:'state'},({payload})=>{if(payload?.id!==mpUser.id)ensureTeamRemote(payload);});
   mpMatch.on('broadcast',{event:'shot'},({payload})=>{
     if(!payload||payload.id===mpUser.id||payload.team===mpTeam||!PLAYER.alive||!GAME.active)return;
