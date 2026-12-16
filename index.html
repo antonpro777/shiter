@@ -712,6 +712,31 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 body.touch-device #touchControls{display:block}body.touch-device #game{touch-action:none}body.touch-device #game .hud{pointer-events:none}
 #teamRoomModal{position:fixed;inset:0;z-index:9200;display:none;place-items:center;padding:18px;background:rgba(3,5,8,.88);backdrop-filter:blur(12px)}#teamRoomModal.open{display:grid}.team-room-card{width:min(720px,100%);background:linear-gradient(145deg,#171c24,#090c11);border:1px solid #ffffff25;box-shadow:0 28px 90px #000b;padding:24px;color:#f1f2f4;font-family:'JetBrains Mono',monospace}.team-room-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.team-room-kicker{font-size:9px;letter-spacing:.2em;color:#ff8a43}.team-room-title{font:700 30px Oswald,sans-serif;letter-spacing:.06em;margin-top:5px}.team-room-count{font-size:17px;color:#fff;border:1px solid #ffffff2b;padding:9px 13px}.team-room-status{margin:18px 0;padding:12px;background:#ffffff08;border:1px solid #ffffff14;color:#c7cbd2;font-size:11px;line-height:1.6}.team-room-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-pick{padding:14px;border:1px solid #ffffff22;background:#0a0d12}.team-pick.red{border-top:3px solid #f04e59}.team-pick.blue{border-top:3px solid #438de8}.team-pick-head{font:700 15px Oswald,sans-serif;letter-spacing:.08em}.team-pick.red .team-pick-head{color:#ff737b}.team-pick.blue .team-pick-head{color:#75adff}.team-pick-list{min-height:120px;padding:12px 0;display:grid;align-content:start;gap:8px;font-size:11px;color:#e3e5e9}.team-player{padding:8px;background:#ffffff09;border:1px solid #ffffff12}.team-player.me{border-color:#ff9a52;color:#fff}.team-choice{width:100%;margin-top:8px}.team-choice:disabled{opacity:.35;cursor:not-allowed}.team-room-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;color:#727984;font-size:9px}@media(max-width:600px){#mpToastStack{top:8px;right:8px}.mp-card{padding:18px}.mp-field{flex-wrap:wrap}.mp-field input{width:100%;flex-basis:100%}.touch-joystick{width:116px;height:116px;left:13px;bottom:16px}.touch-joystick:before{inset:27px}#touchStick{left:32px;top:32px;width:48px;height:48px}.touch-actions{right:10px;bottom:12px;grid-template-columns:repeat(2,56px);gap:7px}.touch-btn{width:56px;height:56px}.touch-btn.fire{width:66px;height:66px}.team-room-card{padding:15px}.team-room-title{font-size:23px}.team-room-columns{gap:7px}.team-pick{padding:9px}.team-pick-head{font-size:12px}.team-pick-list{min-height:105px;font-size:9px}.team-room-foot{font-size:8px}}
 
+/* Mobile HUD cleanup */
+.mobile-ammo{display:none;position:absolute;z-index:18;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:none;color:#f4f4f4;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.04em;text-shadow:0 2px 6px #000;white-space:nowrap}
+.mobile-ammo b{font-size:20px;color:#fff;margin-left:7px}.mobile-ammo span{color:#8e969f;margin:0 4px}.mobile-ammo i{font-style:normal;color:#aab1b9}
+@media(max-width:700px),(pointer:coarse){
+  body.touch-device .controls-hint{display:none!important}
+  body.touch-device .hud-bottom-center{display:none!important}
+  body.touch-device .hud-br{display:none!important}
+  body.touch-device .mobile-ammo{display:block}
+  body.touch-device #touchLook{inset:0 0 0 36%}
+  body.touch-device .touch-joystick{left:10px;bottom:12px;width:104px;height:104px;background:#0b0e1370;box-shadow:none;border-color:#ffffff40}
+  body.touch-device .touch-joystick:before{inset:24px}
+  body.touch-device #touchStick{left:30px;top:30px;width:40px;height:40px}
+  body.touch-device .touch-actions{right:8px;bottom:8px;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px}
+  body.touch-device .touch-btn{width:40px;height:40px;border-radius:12px;font-size:7px;letter-spacing:0;box-shadow:0 2px 8px #0008}
+  body.touch-device #touchAim{grid-column:1;grid-row:1}
+  body.touch-device #touchFire{grid-column:3;grid-row:1 / span 2;width:46px;height:46px;border-radius:50%;font-size:8px}
+  body.touch-device #touchReload{grid-column:2;grid-row:1}
+  body.touch-device #touchJump{grid-column:1;grid-row:2}
+  body.touch-device #touchCrouch{grid-column:2;grid-row:2}
+  body.touch-device #touchSprint{grid-column:1;grid-row:3}
+  body.touch-device #touchSettingsBtn{grid-column:2;grid-row:3}
+  body.touch-device .touch-settings{right:8px;top:8px;width:min(220px,70vw)}
+  body.touch-device .mobile-ammo{bottom:12px;font-size:11px}
+  body.touch-device .mobile-ammo b{font-size:18px}
+}
 </style>
 </head>
 <body class="menu-open">
@@ -1052,6 +1077,7 @@ body.touch-device #touchControls{display:block}body.touch-device #game{touch-act
         <div class="ch-item"><span class="keycap">ESC</span>ПАУЗА</div>
       </div>
     </div>
+    <div class="mobile-ammo" id="mobileAmmo">M4A1 <b id="mobileAmmoIn">30</b><span>/</span><i id="mobileAmmoRes">90</i></div>
     <div id="deathOverlay">
       <div class="death-card">
         <div class="death-kicker">// ОПЕРАТИВНИК ВЫВЕДЕН ИЗ СТРОЯ</div>
@@ -1063,7 +1089,7 @@ body.touch-device #touchControls{display:block}body.touch-device #game{touch-act
     </div>
   </div>
 
-  <div id="touchControls" aria-label="Сенсорное управление"><div id="touchLook"></div><div class="touch-joystick" id="touchJoystick"><div id="touchStick"></div></div><div class="touch-actions"><button class="touch-btn" id="touchAim">ПРИЦЕЛ</button><button class="touch-btn fire" id="touchFire">ОГОНЬ</button><button class="touch-btn" id="touchReload">RELOAD</button><button class="touch-btn" id="touchJump">ПРЫЖОК</button><button class="touch-btn" id="touchCrouch">ПРИСЕД</button><button class="touch-btn" id="touchSprint">БЕГ</button><button class="touch-btn" id="touchSettingsBtn">⚙</button></div><div class="touch-settings" id="touchSettings"><b>НАСТРОЙКИ СЕНСОРНОГО УПРАВЛЕНИЯ</b><label class="touch-setting">ЧУВСТВИТЕЛЬНОСТЬ <input id="touchSensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1"></label><label class="touch-setting">РАЗМЕР КНОПОК <input id="touchSize" type="range" min="0.8" max="1.3" step="0.05" value="1"></label><button class="mp-btn secondary" id="touchSettingsClose">ЗАКРЫТЬ</button></div></div>
+  <div id="touchControls" aria-label="Сенсорное управление"><div id="touchLook"></div><div class="touch-joystick" id="touchJoystick"><div id="touchStick"></div></div><div class="touch-actions"><button class="touch-btn" id="touchAim">ADS</button><button class="touch-btn fire" id="touchFire">FIRE</button><button class="touch-btn" id="touchReload">R</button><button class="touch-btn" id="touchJump">JUMP</button><button class="touch-btn" id="touchCrouch">CROUCH</button><button class="touch-btn" id="touchSprint">RUN</button><button class="touch-btn" id="touchSettingsBtn">⚙</button></div><div class="touch-settings" id="touchSettings"><b>НАСТРОЙКИ СЕНСОРНОГО УПРАВЛЕНИЯ</b><label class="touch-setting">ЧУВСТВИТЕЛЬНОСТЬ <input id="touchSensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1"></label><label class="touch-setting">РАЗМЕР КНОПОК <input id="touchSize" type="range" min="0.8" max="1.3" step="0.05" value="1"></label><button class="mp-btn secondary" id="touchSettingsClose">ЗАКРЫТЬ</button></div></div>
   <div id="pauseMenu">
     <div class="pause-card">
       <div class="pause-head"><div><div class="pause-title">Пауза</div><div class="mono" style="font-size:7px;color:#656b73;letter-spacing:.14em;margin-top:5px">BLACKSITE / MATCH IN PROGRESS</div></div><span class="pause-tag">ESC</span></div>
@@ -2641,8 +2667,9 @@ const VIEW_ADS = new THREE.Vector3(0.0, -0.070, -0.27);
 /* ══════════════ WEB AUDIO ══════════════ */
 const SFX = {
   ctx: null, master: null, noise: null, delay: null, wet: null, ready: false,
+  unlock() { this.ensure(); if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{}); },
   ensure() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{}); return; }
     try {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       const ctx = new C(); this.ctx = ctx;
@@ -2667,7 +2694,7 @@ const SFX = {
     node.connect(g); g.connect(dest || this.master); return g;
   },
   shot(id) {
-    this.ensure(); if (!this.ctx) return;
+    this.unlock(); if (!this.ctx) return;
     const ctx = this.ctx, t = ctx.currentTime;
     const cfg = {
       pistol:  { lp: 3400, hp: 180, dur: .12, vol: .48, tone: 140, toneDur: .09, echo: .16 },
@@ -3159,9 +3186,9 @@ function updateWeaponHud() {
 }
 function updateAmmoHud() {
   const w = currentWeapon(), a = currentAmmo();
-  const el = $('#ammoNum'); if (!el) return;
-  el.textContent = a.in; el.classList.toggle('low', a.in > 0 && a.in <= Math.ceil(w.mag * .25)); el.classList.toggle('empty', a.in === 0);
-  const r = $('#ammoRes'); if (r) r.textContent = a.reserve;
+  const el = $('#ammoNum'); if (el) {el.textContent = a.in;el.classList.toggle('low',a.in>0&&a.in<=Math.ceil(w.mag*.25));el.classList.toggle('empty',a.in===0);}
+  const r=$('#ammoRes');if(r)r.textContent=a.reserve;
+  const mw=$('#mobileAmmo');if(mw){mw.childNodes[0].textContent=w.name+' ';$('#mobileAmmoIn').textContent=a.in;$('#mobileAmmoRes').textContent=a.reserve;$('#mobileAmmoIn').classList.toggle('low',a.in>0&&a.in<=Math.ceil(w.mag*.25));$('#mobileAmmoIn').classList.toggle('empty',a.in===0);}
 }
 function updateHealthHud() {
   const hp = Math.round(PLAYER.health);
@@ -3471,6 +3498,7 @@ function initTouchControls(){
   size?.addEventListener('input',()=>{touchSettings.size=Number(size.value);applySize();save();});
   $('#touchSettingsBtn')?.addEventListener('click',()=>$('#touchSettings')?.classList.toggle('open'));
   $('#touchSettingsClose')?.addEventListener('click',()=>$('#touchSettings')?.classList.remove('open'));
+  document.addEventListener('pointerdown',()=>SFX.unlock(),{capture:true,passive:true});
   const joy=$('#touchJoystick'),stick=$('#touchStick');let joyId=null;
   const clearMove=()=>{['KeyW','KeyA','KeyS','KeyD'].forEach(k=>KEYS[k]=false);if(stick)stick.style.transform='translate(0,0)';};
   const moveJoy=e=>{if(joyId!==e.pointerId)return;const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=r.width*.31,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}const nx=dx/max,ny=dy/max;if(stick)stick.style.transform='translate('+dx+'px,'+dy+'px)';KEYS.KeyW=ny<-.22;KEYS.KeyS=ny>.22;KEYS.KeyA=nx<-.22;KEYS.KeyD=nx>.22;};
@@ -3481,7 +3509,7 @@ function initTouchControls(){
   look?.addEventListener('pointermove',e=>{if(lookId!==e.pointerId||!GAME.active||GAME.paused||!PLAYER.alive)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;const k=touchSettings.sensitivity*(Number(STATE.settings.sens)||1);PLAYER.yaw-=dx*.004*k;PLAYER.pitch=clamp(PLAYER.pitch-dy*.004*k,-1.48,1.48);PLAYER.mouseDX+=dx;PLAYER.mouseDY+=dy;});
   const endLook=e=>{if(lookId===e.pointerId)lookId=null;};look?.addEventListener('pointerup',endLook);look?.addEventListener('pointercancel',endLook);
   const hold=(id,down,up)=>{const b=$('#'+id);if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId);b.classList.add('active');down(e);});const stop=e=>{b.classList.remove('active');up?.(e);};b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);b.addEventListener('lostpointercapture',stop);};
-  hold('touchFire',()=>{if(GAME.active&&!GAME.paused&&PLAYER.alive){GAME.firing=true;fireShot();}},()=>{GAME.firing=false;});
+  hold('touchFire',()=>{SFX.unlock();if(GAME.active&&!GAME.paused&&PLAYER.alive){GAME.firing=true;fireShot();}},()=>{GAME.firing=false;});
   $('#touchAim')?.addEventListener('click',()=>{GAME.aiming=!GAME.aiming;GAME.scope=GAME.aiming&&currentWeapon().id==='sniper';$('#touchAim').classList.toggle('active',GAME.aiming);});
   $('#touchReload')?.addEventListener('click',()=>startReload());$('#touchJump')?.addEventListener('click',()=>{KEYS.Space=true;setTimeout(()=>KEYS.Space=false,120);});
   $('#touchCrouch')?.addEventListener('click',()=>{touchCrouch=!touchCrouch;KEYS.ControlLeft=touchCrouch;$('#touchCrouch').classList.toggle('active',touchCrouch);});
@@ -4396,7 +4424,7 @@ async function joinMpMatch(matchId,opponent,team){
   mpOpponent=opponent;mpTeam=team;mpMatchId=matchId;closeMultiplayer();
   if(mpMatch)await mpClient.removeChannel(mpMatch);
   mpMatch=mpClient.channel('blacksite:match:'+matchId,{config:{broadcast:{self:false}}});
-  mpMatch.on('broadcast',{event:'state'},({payload})=>{ if(payload.id===mpUser.id)return;mpLastPacket=performance.now(); if(mpRemote){mpRemote.userData.target.set(payload.x,payload.y,payload.z);mpRemote.rotation.y=payload.yaw;} });
+  mpMatch.on('broadcast',{event:'state'},({payload})=>{if(payload.id===mpUser.id)return;mpLastPacket=performance.now();ensureMpRemote(payload);updateNetworkRemote(mpRemote,payload);});
   mpMatch.on('broadcast',{event:'ping'},({payload})=>{if(payload.id!==mpUser.id)mpMatch.send({type:'broadcast',event:'pong',payload:{id:mpUser.id,at:payload.at}});});
   mpMatch.on('broadcast',{event:'pong'},({payload})=>{if(payload.id!==mpUser.id)mpPing=Math.max(0,Math.round(performance.now()-payload.at));});
   mpMatch.on('broadcast',{event:'shot'},({payload})=>{if(payload.id===mpUser.id||!PLAYER.alive||!GAME.active)return;const origin=new THREE.Vector3(...payload.origin);const dir=new THREE.Vector3(...payload.dir).normalize();const center=PLAYER.pos.clone().add(new THREE.Vector3(0,1.0,0));const hit=raySphere(origin,dir,center,.58,payload.range||150);if(hit){const damage=Math.max(1,Math.round(payload.damage||20));PLAYER.health=Math.max(0,PLAYER.health-damage);updateHealthHud();if(PLAYER.health<=0){PLAYER.alive=false;GAME.deaths++;mpMatch.send({type:'broadcast',event:'death',payload:{killerId:payload.id,victimId:mpUser.id}});showNotice('ПОРАЖЕНИЕ','СОПЕРНИК ВЫИГРАЛ ДУЭЛЬ','#ff5555');endMatch();}}});
@@ -4404,22 +4432,60 @@ async function joinMpMatch(matchId,opponent,team){
   await mpMatch.subscribe(status=>{if(status==='SUBSCRIBED'){mpStatus('Матч найден. Команда '+mpTeam.toUpperCase());startMatch();}});
 }
 let mpMatchId=null;
-function ensureMpRemote(){
-  if(!scene||mpRemote)return;const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.85,4,8),new THREE.MeshStandardMaterial({color:mpTeam==='red'?0xd94a50:0x438de8,roughness:.8}));body.position.y=.9;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshStandardMaterial({color:0xb8a38b}));head.position.y=1.65;g.add(head);g.userData.target=new THREE.Vector3(0,0,-10);scene.add(g);mpRemote=g;
+function makeNetworkSoldier(payload={},fallbackTeam='blue'){
+  const team=payload.team==='red'||payload.team==='blue'?payload.team:fallbackTeam;
+  const nick=payload.nick||payload.name||'OPERATOR';
+  const seed=String(payload.id||nick).split('').reduce((n,c)=>n+c.charCodeAt(0),0);
+  const human=createHumanoid({name:nick,team,shade:seed%5,number:(seed%99)+1});
+  const wid=WMAP[payload.weapon]?payload.weapon:'rifle';
+  const model=buildWeapon(wid,null,{showcase:false,scale:.5});
+  human.weaponHolder.add(model);
+  human.weaponHolder.userData.base=human.weaponHolder.position.clone();
+  human.weaponHolder.userData.baseRot=human.weaponHolder.rotation.clone();
+  const g=human.root;g.userData.human=human;g.userData.target=new THREE.Vector3(payload.x||0,payload.y||0,payload.z||-10);
+  g.userData.team=team;g.userData.nick=nick;g.userData.lastPosition=g.position.clone();g.userData.walkPhase=0;
+  scene.add(g);return g;
+}
+function updateNetworkRemote(g,payload){
+  if(!g||!payload)return;
+  if(!g.userData.human){g.userData.target.set(payload.x||0,payload.y||0,payload.z||0);return;}
+  g.userData.target.set(payload.x||0,payload.y||0,payload.z||0);
+  if(payload.team&&payload.team!==g.userData.team){g.userData.team=payload.team;}
+  g.rotation.y=Number(payload.yaw)||0;g.visible=payload.alive!==false;
+  g.userData.nick=payload.nick||g.userData.nick;
+}
+function animateNetworkSoldier(g,dt){
+  const h=g?.userData?.human;if(!h)return;
+  const moved=g.position.distanceTo(g.userData.lastPosition||g.position);
+  g.userData.walkPhase+=Math.min(.08,moved)*24;
+  const swing=Math.min(.55,moved*3.2);
+  h.legL.leg.rotation.x=Math.sin(g.userData.walkPhase)*swing;
+  h.legR.leg.rotation.x=-Math.sin(g.userData.walkPhase)*swing;
+  h.legL.knee.rotation.x=Math.max(0,Math.sin(g.userData.walkPhase+Math.PI))*swing*.7;
+  h.legR.knee.rotation.x=Math.max(0,-Math.sin(g.userData.walkPhase))*swing*.7;
+  h.armL.arm.rotation.x=-.48+Math.sin(g.userData.walkPhase+Math.PI)*swing*.18;
+  h.armR.arm.rotation.x=-.58-Math.sin(g.userData.walkPhase+Math.PI)*swing*.18;
+  h.armL.elbow.rotation.x=-.55;h.armR.elbow.rotation.x=-.72;
+  g.userData.lastPosition.copy(g.position);
+}
+function ensureMpRemote(payload={}){
+  if(!scene)return;
+  if(!mpRemote)mpRemote=makeNetworkSoldier({...payload,nick:payload.nick||mpOpponent||'OPPONENT'},mpTeam==='red'?'blue':'red');
+  updateNetworkRemote(mpRemote,payload);
 }
 function ensureTeamRemote(payload){
   if(payload.id===mpUser?.id)return;let g=mpTeamRemotes.get(payload.id);
-  if(!g){g=new THREE.Group();const color=payload.team==='red'?0xd94a50:0x438de8;const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.85,4,8),new THREE.MeshStandardMaterial({color,roughness:.82}));body.position.y=.9;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshStandardMaterial({color:0xb8a38b}));head.position.y=1.65;g.add(head);g.userData.target=new THREE.Vector3();g.userData.team=payload.team;g.userData.nick=payload.nick||'PLAYER';scene.add(g);mpTeamRemotes.set(payload.id,g);}
-  g.userData.target.set(payload.x,payload.y,payload.z);g.rotation.y=payload.yaw||0;g.visible=payload.alive!==false;
+  if(!g){g=makeNetworkSoldier(payload,payload.team||'blue');mpTeamRemotes.set(payload.id,g);}
+  updateNetworkRemote(g,payload);
 }
 function clearTeamRemotes(){for(const g of mpTeamRemotes.values()){scene?.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}mpTeamRemotes.clear();}
 function mpGameTick(ts){
   if(!mpMatch||!GAME.active||GAME.ended)return;
   if(mpMode==='teams'){
-    if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,nick:STATE.nick,team:mpTeam,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});}}
-    for(const g of mpTeamRemotes.values())g.position.lerp(g.userData.target,.38);
+    if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,nick:STATE.nick,team:mpTeam,weapon:currentWeapon().id,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});}}
+    for(const g of mpTeamRemotes.values()){g.position.lerp(g.userData.target,.38);animateNetworkSoldier(g,.05);}
   }else{
-    ensureMpRemote();if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});}}if(mpRemote)mpRemote.position.lerp(mpRemote.userData.target,.38);
+    ensureMpRemote();if(ts-mpLastSend>50){mpLastSend=ts;mpMatch.send({type:'broadcast',event:'state',payload:{id:mpUser.id,nick:STATE.nick,team:mpTeam,weapon:currentWeapon().id,x:PLAYER.pos.x,y:PLAYER.pos.y,z:PLAYER.pos.z,yaw:PLAYER.yaw,pitch:PLAYER.pitch,health:PLAYER.health,alive:PLAYER.alive}});if(ts-mpPingAt>1500){mpPingAt=ts;mpMatch.send({type:'broadcast',event:'ping',payload:{id:mpUser.id,at:performance.now()}});}}if(mpRemote){mpRemote.position.lerp(mpRemote.userData.target,.38);animateNetworkSoldier(mpRemote,.05);}
   }
   const p=$('#pingNum');if(p)p.textContent=mpPing+'ms';
 }
