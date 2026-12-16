@@ -694,6 +694,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 .mp-title{font:700 26px Oswald,sans-serif;letter-spacing:.13em}.mp-sub{font:10px 'JetBrains Mono',monospace;color:#858d98;letter-spacing:.12em;margin:5px 0 22px}
 .mp-field{display:flex;gap:8px;margin:10px 0}.mp-field input{min-width:0;flex:1;background:#080a0d;border:1px solid #343a43;color:#fff;padding:13px;font:12px 'JetBrains Mono',monospace;outline:none}.mp-field input:focus{border-color:#ff6a1a}
 .mp-btn{background:#ff6a1a;color:#130b06;padding:12px 16px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em}.mp-btn.secondary{background:#20252d;color:#e8e8e8;border:1px solid #343a43}.mp-status{font:10px 'JetBrains Mono',monospace;color:#9da5af;min-height:18px;margin:12px 0}.mp-list{max-height:180px;overflow:auto;border-top:1px solid #292e36;margin-top:12px}.mp-user{display:flex;align-items:center;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #252a31;font:11px 'JetBrains Mono',monospace}.mp-close{float:right;color:#9da5af;font-size:20px}.mp-invite{border:1px solid rgba(255,106,26,.3);padding:12px;margin-top:12px;background:#1a1714;font:11px 'JetBrains Mono',monospace}.mp-ping{color:#69d69b}
+#mpToastStack{position:fixed;z-index:9300;top:18px;right:18px;width:min(390px,calc(100vw - 28px));display:grid;gap:10px;pointer-events:none}
+.mp-toast{pointer-events:auto;background:linear-gradient(145deg,#1b2028,#0b0d11);border:1px solid rgba(255,106,26,.55);box-shadow:0 18px 55px #000b;padding:15px;animation:mpToastIn .22s ease-out;font:11px 'JetBrains Mono',monospace}
+.mp-toast-title{font:700 15px Oswald,sans-serif;letter-spacing:.1em;color:#ff8a43;margin-bottom:6px}.mp-toast-copy{color:#e7e8eb;line-height:1.55}.mp-toast-actions{display:flex;gap:8px;margin-top:12px}.mp-toast-actions button{flex:1}
+@keyframes mpToastIn{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+#touchControls{display:none;position:absolute;inset:0;z-index:55;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#touchLook{position:absolute;inset:0 0 0 32%;pointer-events:auto;touch-action:none}
+.touch-joystick{position:absolute;left:22px;bottom:24px;width:132px;height:132px;border:1px solid #ffffff55;border-radius:50%;background:#0b0e13aa;box-shadow:inset 0 0 25px #0008;pointer-events:auto;touch-action:none}
+.touch-joystick:before{content:'';position:absolute;inset:31px;border:1px dashed #ffffff33;border-radius:50%}
+#touchStick{position:absolute;width:52px;height:52px;left:39px;top:39px;border-radius:50%;background:linear-gradient(145deg,#ff9a52,#c84c16);border:2px solid #ffd1ad;box-shadow:0 5px 18px #0009;pointer-events:none}
+.touch-actions{position:absolute;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(2,62px);gap:9px;pointer-events:auto}
+.touch-btn{width:62px;height:62px;border-radius:50%;border:1px solid #ffffff55;background:#10151dcc;color:#f4f4f4;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.03em;box-shadow:0 5px 18px #0008;touch-action:none;display:grid;place-items:center}
+.touch-btn.fire{background:#b83c1ee8;border-color:#ff9b70;width:72px;height:72px;grid-column:2;grid-row:1 / span 2}
+.touch-btn.active{background:#ff6a1a;color:#130b06;border-color:#ffc092}
+.touch-settings{position:absolute;right:15px;top:70px;width:210px;padding:12px;background:#0c1016ed;border:1px solid #ffffff35;border-radius:8px;pointer-events:auto;display:none;font:10px 'JetBrains Mono',monospace}
+.touch-settings.open{display:block}.touch-setting{display:grid;gap:5px;margin:8px 0;color:#d9dde3}.touch-setting input{width:100%;accent-color:#ff6a1a}
+body.touch-device #touchControls{display:block}body.touch-device #game{touch-action:none}body.touch-device #game .hud{pointer-events:none}
+@media(max-width:600px){#mpToastStack{top:8px;right:8px}.mp-card{padding:18px}.mp-field{flex-wrap:wrap}.mp-field input{width:100%;flex-basis:100%}.touch-joystick{width:116px;height:116px;left:13px;bottom:16px}.touch-joystick:before{inset:27px}#touchStick{left:32px;top:32px;width:48px;height:48px}.touch-actions{right:10px;bottom:12px;grid-template-columns:repeat(2,56px);gap:7px}.touch-btn{width:56px;height:56px}.touch-btn.fire{width:66px;height:66px}}
 
 </style>
 </head>
@@ -1046,6 +1063,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
     </div>
   </div>
 
+  <div id="touchControls" aria-label="Сенсорное управление"><div id="touchLook"></div><div class="touch-joystick" id="touchJoystick"><div id="touchStick"></div></div><div class="touch-actions"><button class="touch-btn" id="touchAim">ПРИЦЕЛ</button><button class="touch-btn fire" id="touchFire">ОГОНЬ</button><button class="touch-btn" id="touchReload">RELOAD</button><button class="touch-btn" id="touchJump">ПРЫЖОК</button><button class="touch-btn" id="touchCrouch">ПРИСЕД</button><button class="touch-btn" id="touchSprint">БЕГ</button><button class="touch-btn" id="touchSettingsBtn">⚙</button></div><div class="touch-settings" id="touchSettings"><b>НАСТРОЙКИ СЕНСОРНОГО УПРАВЛЕНИЯ</b><label class="touch-setting">ЧУВСТВИТЕЛЬНОСТЬ <input id="touchSensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1"></label><label class="touch-setting">РАЗМЕР КНОПОК <input id="touchSize" type="range" min="0.8" max="1.3" step="0.05" value="1"></label><button class="mp-btn secondary" id="touchSettingsClose">ЗАКРЫТЬ</button></div></div>
   <div id="pauseMenu">
     <div class="pause-card">
       <div class="pause-head"><div><div class="pause-title">Пауза</div><div class="mono" style="font-size:7px;color:#656b73;letter-spacing:.14em;margin-top:5px">BLACKSITE / MATCH IN PROGRESS</div></div><span class="pause-tag">ESC</span></div>
@@ -1232,7 +1250,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 </div>
 
 <div id="toast"></div>
-<div id="mpModal" aria-hidden="true"><section class="mp-card"><button class="mp-close" id="mpClose" aria-label="Закрыть">×</button><div class="mp-title">BLACKSITE // ONLINE</div><div class="mp-sub">ДУЭЛЬ 1 НА 1 · ПРИГЛАШЕНИЕ ПО НИКНЕЙМУ</div><div class="mp-field"><input id="mpNick" maxlength="20" placeholder="ТВОЙ НИКНЕЙМ"><button class="mp-btn" id="mpSaveNick">СОХРАНИТЬ</button></div><div class="mp-field"><input id="mpSearchNick" maxlength="20" placeholder="НИК СОПЕРНИКА"><button class="mp-btn" id="mpSearch">НАЙТИ</button></div><div class="mp-status" id="mpStatus">Подключение не настроено.</div><div class="mp-list" id="mpPlayers"></div><div id="mpIncoming"></div></section></div>
+<div id="mpModal" aria-hidden="true"><section class="mp-card"><button class="mp-close" id="mpClose" aria-label="Закрыть">×</button><div class="mp-title">BLACKSITE // ONLINE</div><div class="mp-sub">ДУЭЛЬ 1 НА 1 · ПРИГЛАШЕНИЕ ПО НИКНЕЙМУ</div><div class="mp-field"><input id="mpNick" maxlength="20" placeholder="ТВОЙ НИКНЕЙМ"><button class="mp-btn" id="mpSaveNick">СОХРАНИТЬ</button></div><div class="mp-field"><input id="mpSearchNick" maxlength="20" placeholder="НИК СОПЕРНИКА"><button class="mp-btn" id="mpSearch">НАЙТИ</button></div><div class="mp-status" id="mpStatus">Подключение не настроено.</div><div class="mp-list" id="mpPlayers"></div></section></div><div id="mpToastStack" aria-live="polite"></div>
 <div id="unsupported"><div><div style="font-family:var(--disp);font-size:40px;color:#ff6a1a;text-transform:uppercase">WebGL не поддерживается</div><p style="color:#8b9098;font-size:13px">Для запуска BLACKSITE нужен браузер с WebGL2. Попробуйте Chrome, Edge или Firefox последних версий.</p></div></div>
 
 <script type="module">
@@ -3426,10 +3444,10 @@ function setupInput() {
   document.addEventListener('contextmenu', e => { if (GAME.active) e.preventDefault(); });
   canvas.addEventListener('click', () => {
     if (!GAME.active || GAME.paused || GAME.ended) return;
-    if (!document.pointerLockElement && PLAYER.alive) canvas.requestPointerLock?.();
+    if (!IS_TOUCH_DEVICE && !document.pointerLockElement && PLAYER.alive) canvas.requestPointerLock?.();
   });
   document.addEventListener('pointerlockchange', () => {
-    if (!GAME.active || GAME.ended) return;
+    if (IS_TOUCH_DEVICE || !GAME.active || GAME.ended) return;
     if (!document.pointerLockElement) {
       GAME.firing = false; GAME.aiming = false;
       if (!GAME.paused && PLAYER.alive && nowMs() - (GAME.startedAt || 0) > 1400) pauseGame();
@@ -3439,6 +3457,36 @@ function setupInput() {
   $('#pauseSettingsBtn')?.addEventListener('click', () => { STATE.settings.showFps = STATE.settings.showFps; });
   $('#quitBtn')?.addEventListener('click', () => quitToMenu());
   $('#sensPause')?.addEventListener('input', e => { STATE.settings.sens = clamp(Number(e.target.value), .2, 3); saveState(); $('#sensPauseVal').textContent = STATE.settings.sens.toFixed(1); });
+  initTouchControls();
+}
+const IS_TOUCH_DEVICE=!!(navigator.maxTouchPoints>0||window.matchMedia('(pointer:coarse)').matches);
+const touchSettings={sensitivity:1,size:1};let touchCrouch=false,touchSprint=false;
+function initTouchControls(){
+  if(!IS_TOUCH_DEVICE)return;document.body.classList.add('touch-device');
+  try{const v=JSON.parse(localStorage.getItem('blacksite-touch-settings')||'{}');touchSettings.sensitivity=clamp(Number(v.sensitivity)||1,.5,2.5);touchSettings.size=clamp(Number(v.size)||1,.8,1.3);}catch(e){}
+  const sens=$('#touchSensitivity'),size=$('#touchSize');if(sens)sens.value=touchSettings.sensitivity;if(size)size.value=touchSettings.size;
+  const save=()=>{try{localStorage.setItem('blacksite-touch-settings',JSON.stringify(touchSettings));}catch(e){}};
+  const applySize=()=>document.querySelectorAll('.touch-btn').forEach(b=>b.style.transform='scale('+touchSettings.size+')');applySize();
+  sens?.addEventListener('input',()=>{touchSettings.sensitivity=Number(sens.value);save();});
+  size?.addEventListener('input',()=>{touchSettings.size=Number(size.value);applySize();save();});
+  $('#touchSettingsBtn')?.addEventListener('click',()=>$('#touchSettings')?.classList.toggle('open'));
+  $('#touchSettingsClose')?.addEventListener('click',()=>$('#touchSettings')?.classList.remove('open'));
+  const joy=$('#touchJoystick'),stick=$('#touchStick');let joyId=null;
+  const clearMove=()=>{['KeyW','KeyA','KeyS','KeyD'].forEach(k=>KEYS[k]=false);if(stick)stick.style.transform='translate(0,0)';};
+  const moveJoy=e=>{if(joyId!==e.pointerId)return;const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=r.width*.31,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}const nx=dx/max,ny=dy/max;if(stick)stick.style.transform='translate('+dx+'px,'+dy+'px)';KEYS.KeyW=ny<-.22;KEYS.KeyS=ny>.22;KEYS.KeyA=nx<-.22;KEYS.KeyD=nx>.22;};
+  joy?.addEventListener('pointerdown',e=>{if(!GAME.active||GAME.paused)return;joyId=e.pointerId;joy.setPointerCapture(joyId);moveJoy(e);});joy?.addEventListener('pointermove',moveJoy);
+  const endJoy=e=>{if(joyId===e.pointerId){joyId=null;clearMove();}};joy?.addEventListener('pointerup',endJoy);joy?.addEventListener('pointercancel',endJoy);
+  const look=$('#touchLook');let lookId=null,lastX=0,lastY=0;
+  look?.addEventListener('pointerdown',e=>{if(!GAME.active||GAME.paused||e.target.closest('.touch-actions,.touch-joystick,.touch-settings'))return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;look.setPointerCapture(lookId);});
+  look?.addEventListener('pointermove',e=>{if(lookId!==e.pointerId||!GAME.active||GAME.paused||!PLAYER.alive)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;const k=touchSettings.sensitivity*(Number(STATE.settings.sens)||1);PLAYER.yaw-=dx*.004*k;PLAYER.pitch=clamp(PLAYER.pitch-dy*.004*k,-1.48,1.48);PLAYER.mouseDX+=dx;PLAYER.mouseDY+=dy;});
+  const endLook=e=>{if(lookId===e.pointerId)lookId=null;};look?.addEventListener('pointerup',endLook);look?.addEventListener('pointercancel',endLook);
+  const hold=(id,down,up)=>{const b=$('#'+id);if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId);b.classList.add('active');down(e);});const stop=e=>{b.classList.remove('active');up?.(e);};b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);b.addEventListener('lostpointercapture',stop);};
+  hold('touchFire',()=>{if(GAME.active&&!GAME.paused&&PLAYER.alive){GAME.firing=true;fireShot();}},()=>{GAME.firing=false;});
+  $('#touchAim')?.addEventListener('click',()=>{GAME.aiming=!GAME.aiming;GAME.scope=GAME.aiming&&currentWeapon().id==='sniper';$('#touchAim').classList.toggle('active',GAME.aiming);});
+  $('#touchReload')?.addEventListener('click',()=>startReload());$('#touchJump')?.addEventListener('click',()=>{KEYS.Space=true;});
+  $('#touchCrouch')?.addEventListener('click',()=>{touchCrouch=!touchCrouch;KEYS.ControlLeft=touchCrouch;$('#touchCrouch').classList.toggle('active',touchCrouch);});
+  $('#touchSprint')?.addEventListener('click',()=>{touchSprint=!touchSprint;KEYS.ShiftLeft=touchSprint;$('#touchSprint').classList.toggle('active',touchSprint);});
+  window.addEventListener('blur',()=>{clearMove();GAME.firing=false;});
 }
 function pauseGame() {
   if (!GAME.active || GAME.ended) return;
@@ -3451,7 +3499,7 @@ function pauseGame() {
 function resumeGame() {
   if (!GAME.active || GAME.ended) return;
   GAME.paused = false; $('#pauseMenu').classList.remove('open');
-  try { const p = renderer?.domElement?.requestPointerLock?.(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  try { if (!IS_TOUCH_DEVICE) { const p = renderer?.domElement?.requestPointerLock?.(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 }
 function quitToMenu() {
   if(mpRemote&&scene){scene.remove(mpRemote);mpRemote=null;} if(mpMatch&&mpClient){mpClient.removeChannel(mpMatch);mpMatch=null;} mpMatchId=null;
@@ -4096,7 +4144,7 @@ function startMatch() {
   $('#game').classList.add('active');
   MUSIC.stop(1);
   updateMusicButton();
-  try { if (canvasPointerLockAvailable()) { const p = renderer.domElement.requestPointerLock?.(); if (p && p.catch) p.catch(() => {}); } } catch (e) { /* пользователь может кликнуть по полю */ }
+  try { if (!IS_TOUCH_DEVICE && canvasPointerLockAvailable()) { const p = renderer.domElement.requestPointerLock?.(); if (p && p.catch) p.catch(() => {}); } } catch (e) { /* пользователь может кликнуть по полю */ }
   SFX.ensure();
 }
 function canvasPointerLockAvailable() { return !!renderer?.domElement?.requestPointerLock; }
@@ -4241,51 +4289,101 @@ function mpStatus(message, bad=false){ const el=$('#mpStatus'); if(el){el.textCo
 function openMultiplayer(){ $('#mpModal').classList.add('open'); $('#mpModal').setAttribute('aria-hidden','false'); $('#mpNick').value=STATE.nick||''; connectMultiplayer(); }
 function closeMultiplayer(){ $('#mpModal').classList.remove('open'); $('#mpModal').setAttribute('aria-hidden','true'); }
 async function connectMultiplayer(){
-  if(mpClient) return;
-  if(!MP_CONFIG.url || !MP_CONFIG.anonKey){ mpStatus('Supabase ещё не подключён: ожидается URL и anon key проекта.',true); return; }
+  if(mpClient && mpLobby) return;
+  if(!MP_CONFIG.url || !MP_CONFIG.anonKey){mpStatus('Supabase не настроен: отсутствует URL или publishable key.',true);return;}
   try{
-    mpClient=createClient(MP_CONFIG.url,MP_CONFIG.anonKey,{realtime:{params:{eventsPerSecond:30}}});
-    const {data,error}=await mpClient.auth.signInAnonymously(); if(error) throw error; mpUser=data.user;
+    if(!mpClient)mpClient=createClient(MP_CONFIG.url,MP_CONFIG.anonKey,{realtime:{params:{eventsPerSecond:30}}});
+    const {data,error}=await mpClient.auth.signInAnonymously();if(error)throw error;mpUser=data.user;
     await saveMpProfile(STATE.nick||'OPERATOR');
     mpLobby=mpClient.channel('blacksite:lobby',{config:{broadcast:{self:false},presence:{key:mpUser.id}}});
-    mpLobby.on('broadcast',{event:'invite'},({payload})=>{ if(payload.to===STATE.nick?.toLowerCase()) showMpInvite(payload); });
-    mpLobby.on('broadcast',{event:'invite_reply'},({payload})=>{ if(payload.fromId===mpUser.id){ if(payload.accepted) joinMpMatch(payload.matchId,payload.opponent,payload.team); else mpStatus(`${payload.opponent} отклонил приглашение.`,true); } });
+    mpLobby.on('broadcast',{event:'invite'},({payload})=>{if(payload?.to===String(STATE.nick||'').toLowerCase())receiveMpInvite(payload);});
+    mpLobby.on('broadcast',{event:'invite_reply'},({payload})=>{if(payload?.fromId===mpUser.id)handleMpReply(payload);});
     mpLobby.on('presence',{event:'sync'},renderMpPresence);
-    await mpLobby.subscribe(async status=>{ if(status==='SUBSCRIBED'){ await mpLobby.track({id:mpUser.id,nick:STATE.nick||'OPERATOR',online_at:new Date().toISOString()}); mpStatus('Сеть подключена. Ищи соперника по нику.'); } });
-  }catch(e){console.error(e);mpStatus('Ошибка подключения: '+(e.message||e),true);}
+    mpLobby.subscribe(async status=>{
+      if(status==='SUBSCRIBED'){
+        await mpLobby.track({id:mpUser.id,nick:STATE.nick||'OPERATOR',online_at:new Date().toISOString()});
+        mpStatus('Сеть подключена. Онлайн обновляется автоматически.');renderMpPresence();await pollMpInvites();
+        if(mpInvitePollTimer)clearInterval(mpInvitePollTimer);
+        mpInvitePollTimer=setInterval(()=>{pollMpInvites();pollMpOutgoing();},2500);
+      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')mpStatus('Потеряно соединение с онлайн-сервером. Открой онлайн ещё раз.',true);
+    });
+  }catch(e){console.error(e);mpStatus('Ошибка подключения: '+(e.message||e),true);if(mpLobby&&mpClient)await mpClient.removeChannel(mpLobby).catch(()=>{});mpLobby=null;mpClient=null;mpUser=null;}
 }
 async function saveMpProfile(nick){
   nick=String(nick||'').trim().replace(/[^a-zA-Z0-9_]/g,'').slice(0,20);
-  if(nick.length<3) throw new Error('Ник должен содержать минимум 3 латинских символа/цифры.');
+  if(nick.length<3)throw new Error('Ник должен содержать минимум 3 латинских символа/цифры.');
   const {error}=await mpClient.from('blacksite_profiles').upsert({id:mpUser.id,nickname:nick,nickname_lc:nick.toLowerCase(),updated_at:new Date().toISOString()});
-  if(error) throw error; STATE.nick=nick; saveState(); refreshProgressUI(); $('#mpNick').value=nick; return nick;
+  if(error)throw error;STATE.nick=nick;saveState();refreshProgressUI();$('#mpNick').value=nick;return nick;
 }
-function renderMpPresence(){ const el=$('#mpPlayers'); if(!el||!mpLobby)return; const all=Object.values(mpLobby.presenceState()).flat().filter(x=>x.id!==mpUser?.id); el.innerHTML=all.map(x=>`<div class="mp-user"><span>${esc(x.nick||'UNKNOWN')} <i class="mp-ping">ONLINE</i></span><button class="mp-btn secondary" data-mp-invite="${esc(x.nick||'')}">ВЫЗВАТЬ</button></div>`).join('')||'<div class="mp-user">Сейчас нет других игроков онлайн.</div>'; el.querySelectorAll('[data-mp-invite]').forEach(b=>b.onclick=()=>sendMpInvite(b.dataset.mpInvite)); }
+let mpInvitePollTimer=null,mpInvitePollBusy=false,mpOutgoingHandled=new Set(),mpIncomingShown=new Set();
+const mpSentInvites=new Map();
+const mpJoinedMatches=new Set();
+function getMpPresence(){const states=mpLobby?Object.values(mpLobby.presenceState()).flat():[];return states.filter(x=>x.id!==mpUser?.id);}
+function renderMpPresence(){
+  const el=$('#mpPlayers');if(!el||!mpLobby)return;const all=getMpPresence();
+  el.innerHTML=all.map(x=>'<div class="mp-user"><span>'+esc(x.nick||'UNKNOWN')+' <i class="mp-ping">ONLINE</i></span><button class="mp-btn secondary" data-mp-invite="'+esc(x.nick||'')+'">ВЫЗВАТЬ</button></div>').join('')||'<div class="mp-user">Сейчас нет других игроков онлайн. Заявка по нику сохранится и появится при следующем входе игрока.</div>';
+  el.querySelectorAll('[data-mp-invite]').forEach(b=>b.onclick=()=>sendMpInvite(b.dataset.mpInvite));
+}
 async function searchMpPlayer(){
-  const nick=$('#mpSearchNick').value.trim().replace(/^@/,''); if(!nick){mpStatus('Введи ник соперника.',true);return;}
-  try{const {data,error}=await mpClient.from('blacksite_profiles').select('id,nickname').eq('nickname_lc',nick.toLowerCase()).maybeSingle(); if(error)throw error; if(!data){mpStatus('Игрок с таким ником не найден.',true);return;} if(data.id===mpUser.id){mpStatus('Нельзя вызвать самого себя.',true);return;} await sendMpInvite(data.nickname,data.id); }catch(e){mpStatus(e.message,true);}
+  if(!mpClient||!mpUser){mpStatus('Сначала дождись подключения.',true);return;}
+  const nick=$('#mpSearchNick').value.trim().replace(/^@/,'');if(!nick){mpStatus('Введи ник соперника.',true);return;}
+  try{const {data,error}=await mpClient.from('blacksite_profiles').select('id,nickname').eq('nickname_lc',nick.toLowerCase()).maybeSingle();if(error)throw error;if(!data){mpStatus('Игрок с таким ником не найден.',true);return;}if(data.id===mpUser.id){mpStatus('Нельзя вызвать самого себя.',true);return;}await sendMpInvite(data.nickname,data.id);}
+  catch(e){mpStatus(e.message||'Не удалось найти игрока.',true);}
 }
 async function sendMpInvite(nick,knownId){
-  if(!mpClient||!mpLobby){mpStatus('Нет соединения с сервером.',true);return;}
-  try{let targetId=knownId;if(!targetId){const {data,error}=await mpClient.from('blacksite_profiles').select('id,nickname').eq('nickname_lc',nick.toLowerCase()).maybeSingle();if(error)throw error;if(!data)throw new Error('Ник не найден.');targetId=data.id;nick=data.nickname;}
-    const inviteId=crypto.randomUUID(); const {error}=await mpClient.from('blacksite_invites').insert({id:inviteId,from_user:mpUser.id,to_user:targetId,status:'pending'});if(error)throw error;
-    mpOpponent=nick; mpStatus(`Приглашение отправлено игроку ${nick}. Ждём ответа…`);
-    await mpLobby.send({type:'broadcast',event:'invite',payload:{id:inviteId,fromId:mpUser.id,from:STATE.nick,to:nick.toLowerCase()}});
-  }catch(e){mpStatus(e.message,true);}
+  if(!mpClient||!mpLobby||!mpUser){mpStatus('Нет соединения с сервером.',true);return;}
+  try{
+    let targetId=knownId;
+    if(!targetId){const {data,error}=await mpClient.from('blacksite_profiles').select('id,nickname').eq('nickname_lc',String(nick).toLowerCase()).maybeSingle();if(error)throw error;if(!data)throw new Error('Ник не найден.');targetId=data.id;nick=data.nickname;}
+    if(targetId===mpUser.id)throw new Error('Нельзя вызвать самого себя.');
+    const inviteId=crypto.randomUUID();
+    const {error}=await mpClient.from('blacksite_invites').insert({id:inviteId,from_user:mpUser.id,to_user:targetId,status:'pending'});if(error)throw error;
+    const online=getMpPresence().some(x=>x.id===targetId);mpSentInvites.set(inviteId,{nick,targetId});
+    const {error:sendError}=await mpLobby.send({type:'broadcast',event:'invite',payload:{id:inviteId,fromId:mpUser.id,from:STATE.nick,to:String(nick).toLowerCase()}});
+    if(sendError)console.warn('Broadcast недоступен, заявка сохранена в базе.',sendError);
+    mpStatus(online?('Заявка отправлена '+nick+'. Ожидаем ответ…'):('Заявка сохранена для '+nick+'. Игрок сейчас не в сети — уведомление появится при следующем входе.'));
+  }catch(e){mpStatus(e.message||'Не удалось отправить заявку.',true);}
 }
+function receiveMpInvite(payload){if(!payload?.id||mpIncomingShown.has(payload.id))return;mpIncomingShown.add(payload.id);showMpInvite(payload);}
+async function pollMpInvites(){
+  if(!mpClient||!mpUser||mpInvitePollBusy)return;mpInvitePollBusy=true;
+  try{
+    const cutoff=new Date(Date.now()-86400000).toISOString();
+    const {data,error}=await mpClient.from('blacksite_invites').select('id,from_user,created_at,status').eq('to_user',mpUser.id).eq('status','pending').gte('created_at',cutoff).order('created_at',{ascending:false}).limit(12);
+    if(error)throw error;
+    for(const invite of (data||[])){if(mpIncomingShown.has(invite.id))continue;const {data:profile,error:pe}=await mpClient.from('blacksite_profiles').select('nickname').eq('id',invite.from_user).maybeSingle();if(pe)throw pe;receiveMpInvite({id:invite.id,fromId:invite.from_user,from:profile?.nickname||'UNKNOWN'});}
+  }catch(e){console.warn('Входящие заявки:',e);mpStatus('Не удалось обновить заявки: '+(e.message||e),true);}
+  finally{mpInvitePollBusy=false;}
+}
+async function pollMpOutgoing(){
+  if(!mpClient||!mpUser)return;
+  try{
+    const {data,error}=await mpClient.from('blacksite_invites').select('id,to_user,status').eq('from_user',mpUser.id).in('status',['accepted','declined']).order('created_at',{ascending:false}).limit(10);if(error)throw error;
+    for(const inv of (data||[])){if(mpOutgoingHandled.has(inv.id))continue;mpOutgoingHandled.add(inv.id);
+      if(inv.status==='declined'){mpStatus((mpSentInvites.get(inv.id)?.nick||'Игрок')+' отклонил заявку.',true);continue;}
+      const {data:match,error:me}=await mpClient.from('blacksite_matches').select('id,team_one,team_two').eq('player_one',mpUser.id).eq('player_two',inv.to_user).eq('status','ready').order('created_at',{ascending:false}).limit(1).maybeSingle();if(me)throw me;
+      if(match)joinMpMatch(match.id,mpSentInvites.get(inv.id)?.nick||'СОПЕРНИК',match.team_one);
+    }
+  }catch(e){console.warn('Ответы на заявки:',e);}
+}
+function handleMpReply(payload){if(!payload?.accepted){mpStatus((payload?.opponent||'Игрок')+' отклонил заявку.',true);return;}if(payload.matchId)joinMpMatch(payload.matchId,payload.opponent,payload.team);}
 function showMpInvite(payload){
-  const box=$('#mpIncoming');box.innerHTML=`<div class="mp-invite">${esc(payload.from)} вызывает тебя на дуэль 1 на 1.<div class="mp-field"><button class="mp-btn" id="mpAccept">ПРИНЯТЬ</button><button class="mp-btn secondary" id="mpDecline">ОТКЛОНИТЬ</button></div></div>`;
-  $('#mpAccept').onclick=()=>answerMpInvite(payload,true);$('#mpDecline').onclick=()=>answerMpInvite(payload,false);
+  const host=$('#mpToastStack');if(!host)return;const card=document.createElement('div');card.className='mp-toast';card.id='mp-toast-'+payload.id;
+  card.innerHTML='<div class="mp-toast-title">ВХОДЯЩИЙ ВЫЗОВ · 1 НА 1</div><div class="mp-toast-copy"><b>'+esc(payload.from||'UNKNOWN')+'</b> приглашает тебя в BLACKSITE.</div><div class="mp-toast-actions"><button class="mp-btn" data-answer="yes">ПРИНЯТЬ</button><button class="mp-btn secondary" data-answer="no">ОТКЛОНИТЬ</button></div>';
+  host.appendChild(card);card.querySelector('[data-answer="yes"]').onclick=()=>answerMpInvite(payload,true);card.querySelector('[data-answer="no"]').onclick=()=>answerMpInvite(payload,false);
+  try{const C=window.AudioContext||window.webkitAudioContext;if(C){const ac=new C(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=740;g.gain.value=.045;o.start();o.stop(ac.currentTime+.12);o.onended=()=>ac.close();}}catch(e){}
 }
 async function answerMpInvite(payload,accepted){
   try{
     const {data,error}=await mpClient.rpc('respond_blacksite_invite',{p_invite_id:payload.id,p_accept:accepted});if(error)throw error;
-    const result=data?.[0]||{};const matchId=result.match_id||null;const team=result.assigned_team||null;const opponent=result.opponent_nickname||payload.from;
+    const result=data?.[0]||{},matchId=result.match_id||null,team=result.assigned_team||null,opponent=result.opponent_nickname||payload.from;
+    if(accepted&&!matchId)throw new Error('Сервер не создал матч. Попробуй ещё раз.');
     await mpLobby.send({type:'broadcast',event:'invite_reply',payload:{fromId:payload.fromId,accepted,matchId,opponent:STATE.nick,team:team==='red'?'blue':'red'}});
-    $('#mpIncoming').innerHTML='';if(accepted)joinMpMatch(matchId,opponent,team);
-  }catch(e){mpStatus(e.message,true);}
+    document.getElementById('mp-toast-'+payload.id)?.remove();if(!accepted)mpIncomingShown.delete(payload.id);if(accepted)joinMpMatch(matchId,opponent,team);
+  }catch(e){mpStatus(e.message||'Не удалось обработать заявку.',true);}
 }
 async function joinMpMatch(matchId,opponent,team){
+  if(!matchId||mpJoinedMatches.has(matchId))return;mpJoinedMatches.add(matchId);
   mpOpponent=opponent;mpTeam=team;mpMatchId=matchId;closeMultiplayer();
   if(mpMatch)await mpClient.removeChannel(mpMatch);
   mpMatch=mpClient.channel('blacksite:match:'+matchId,{config:{broadcast:{self:false}}});
